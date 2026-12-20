@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="12" fill="#172961"/>
+<text x="9" y="41" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="25" fill="#ffffff">TR</text>
+<polygon points="41,17 47,17 43,41 37,41" fill="#d0b078"/>
+<polygon points="50,17 56,17 52,41 46,41" fill="#d0b078"/>
+<text x="34" y="54" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15" fill="#ffffff">VN</text>
+</svg>
