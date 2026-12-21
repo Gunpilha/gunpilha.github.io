@@ -15,7 +15,7 @@ const SITE_CONFIG = {
        · Google Apps Script 웹앱  : 'https://script.google.com/macros/s/.../exec'
        · 자체 API                 : POST(JSON)를 받을 수 있는 주소
      ※ Google Apps Script는 CORS 때문에 formMethod 를 'no-cors' 로 바꿔야 할 수 있습니다. */
-  formEndpoint: '',
+  formEndpoint: 'https://script.google.com/macros/s/AKfycbynYU3Rcer7QPl0mOo_1EdIWhOgmPrDYRs79YmLmOr589hk4gwbD99a5b91Zh_8oMRmEA/exec',
   formMethod: 'no-cors',              // 'POST' | 'no-cors'
   formContentType: 'application/json',
   formTimeoutMs: 12000,
