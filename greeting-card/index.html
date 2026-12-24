@@ -210,16 +210,21 @@
     .hint {
       position: absolute;
       left: 50%;
-      bottom: 0;
+      bottom: -2px;
       transform: translateX(-50%);
       margin: 0;
-      padding: 6px 14px;
+      padding: 2px 12px;
+      max-width: calc(100vw - 16px);
       white-space: nowrap;
-      font-size: 13.5px;
-      font-weight: 600;
-      letter-spacing: .02em;
-      color: rgba(255,255,255,.82);
-      text-shadow: 0 0 14px rgba(255,220,140,.35);
+      font-size: clamp(20px, 5.4vw, 22px);
+      font-weight: 800;
+      line-height: 1.35;
+      letter-spacing: .01em;
+      color: #fff3c4;
+      text-shadow:
+        0 0 10px rgba(255, 214, 120, .8),
+        0 0 24px rgba(255, 170, 60, .5),
+        0 2px 5px rgba(0, 0, 0, .7);
       animation: hintPulse 2.1s ease-in-out infinite;
       transition: opacity .3s ease;
       pointer-events: none;
@@ -691,7 +696,7 @@
       70% { transform: scale(1.28); opacity: 0; }
       100% { transform: scale(1.28); opacity: 0; }
     }
-    @keyframes hintPulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+    @keyframes hintPulse { 0%, 100% { opacity: .78; } 50% { opacity: 1; } }
     @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
