@@ -580,51 +580,71 @@
     }
     .link-box .btn.small { height: 42px; font-size: 13.5px; margin-top: 8px; border-radius: 12px; }
 
+    /* ---------- blog banner (inside the opened card) ---------- */
     .topic-banner {
+      position: relative;
       display: flex;
       align-items: center;
       gap: 11px;
-      margin-top: 16px;
-      padding: 11px 14px;
-      border-radius: 18px;
-      background: rgba(255,255,255,.05);
-      border: 1px solid rgba(255,255,255,.11);
+      width: 100%;
+      margin-top: 15px;
+      padding: 11px 13px;
+      border-radius: 17px;
+      text-align: left;
+      background: linear-gradient(135deg, rgba(255,214,110,.20) 0%, rgba(255,178,64,.11) 55%, rgba(255,255,255,.06) 100%);
+      border: 1.5px solid rgba(255,214,120,.58);
+      box-shadow: 0 8px 24px rgba(255,168,56,.20), inset 0 1px 0 rgba(255,255,255,.22);
       text-decoration: none;
       color: inherit;
+      cursor: pointer;
       opacity: 0;
-      transform: translateY(10px);
-      transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1), background .2s ease, border-color .2s ease;
+      transform: translateY(8px);
+      transition: opacity .45s ease, transform .45s cubic-bezier(.2,.8,.2,1), background .2s ease, border-color .2s ease, box-shadow .2s ease;
     }
     .topic-banner.show { opacity: 1; transform: none; }
-    .topic-banner:hover { background: rgba(255,255,255,.085); border-color: rgba(255,215,120,.32); }
+    .topic-banner:hover {
+      background: linear-gradient(135deg, rgba(255,220,130,.28) 0%, rgba(255,184,72,.16) 55%, rgba(255,255,255,.09) 100%);
+      border-color: rgba(255,226,152,.88);
+      box-shadow: 0 10px 28px rgba(255,170,60,.30), inset 0 1px 0 rgba(255,255,255,.28);
+    }
+    .topic-banner:active { transform: scale(.985); }
     .topic-banner:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
     .topic-icon {
       flex: none;
-      width: 34px;
-      height: 34px;
+      width: 38px;
+      height: 38px;
       display: grid;
       place-items: center;
-      border-radius: 11px;
-      background: rgba(255,214,110,.12);
-      border: 1px solid rgba(255,214,110,.22);
-      font-size: 16px;
+      border-radius: 12px;
+      background: rgba(255,214,110,.22);
+      border: 1px solid rgba(255,214,110,.48);
+      font-size: 19px;
       line-height: 1;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.25);
     }
-    .topic-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .topic-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
     .topic-title {
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 14px;
+      font-weight: 800;
       letter-spacing: -.01em;
-      color: rgba(238,243,255,.84);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      line-height: 1.38;
+      color: #fff8e0;
+      text-shadow: 0 0 14px rgba(255,210,110,.35);
     }
+    .topic-keep { white-space: nowrap; }
     .topic-sub {
-      font-size: 11px;
-      font-weight: 500;
+      font-size: 11.5px;
+      font-weight: 600;
       letter-spacing: .01em;
-      color: rgba(255,255,255,.44);
+      color: rgba(255,240,214,.80);
+    }
+    .topic-chevron {
+      flex: none;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--gold2);
+      text-shadow: 0 0 12px rgba(255,210,110,.5);
     }
 
     .footnote {
@@ -883,6 +903,14 @@
         <p class="blessing" id="blessing"></p>
         <div class="card-divider" aria-hidden="true">✦</div>
         <p class="sign"><span class="sign-lead" id="signLead">사랑을 담아,</span><span class="sign-name" id="signName"></span></p>
+        <a class="topic-banner" id="topicBanner" href="https://blog.naver.com/kb1010kb/224520338640" target="_blank" rel="noopener noreferrer" hidden>
+          <span class="topic-icon" aria-hidden="true">🏡</span>
+          <span class="topic-text">
+            <span class="topic-title">에코델타시티 중흥S-클래스 <span class="topic-keep">소식 보기</span></span>
+            <span class="topic-sub">부산 분양가 총정리 · 네이버 블로그</span>
+          </span>
+          <span class="topic-chevron" aria-hidden="true">→</span>
+        </a>
       </div>
     </article>
 
@@ -914,14 +942,6 @@
         </div>
       </form>
     </section>
-
-    <a class="topic-banner" id="topicBanner" href="https://blog.naver.com/kb1010kb/224520338640" target="_blank" rel="noopener noreferrer" hidden>
-      <span class="topic-icon" aria-hidden="true">🏡</span>
-      <span class="topic-text">
-        <span class="topic-title">에코델타시티 중흥S-클래스 소식 보기 →</span>
-        <span class="topic-sub">부산 분양가 총정리 · 블로그</span>
-      </span>
-    </a>
 
     <p class="footnote">✨ 마음을 담아 보내 보세요 ✨</p>
   </div>
@@ -1099,12 +1119,10 @@
         requestAnimationFrame(function () { card.classList.add('open'); });
       });
       if (topicBanner) {
-        setTimeout(function () {
-          topicBanner.hidden = false;
-          requestAnimationFrame(function () {
-            requestAnimationFrame(function () { topicBanner.classList.add('show'); });
-          });
-        }, 420);
+        topicBanner.hidden = false;
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { topicBanner.classList.add('show'); });
+        });
       }
       fireBurst();
       playChime();
